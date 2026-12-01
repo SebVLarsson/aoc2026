@@ -27,6 +27,22 @@ void swap(int a, int b){
   containers[b] = temp;
 }
 
+void sort_containers() {
+  for (int i = 0; i < container_amount; i++)
+  {
+    int high_index = i;
+    for (int j = i; j < container_amount; j++)
+    {
+      if (containers[j]->count > containers[high_index]->count)
+      {
+        high_index = j;
+      }
+    }
+    if (high_index != i) swap(i, high_index);
+  }
+
+}
+
 uint64_t multiply_biggest_three(){
   uint64_t sum = 1;
   for (int i = 0; i < 3; i++)
@@ -64,18 +80,7 @@ int main() {
     }
     if (found != 1) add_to_containers(container_id);
   }
-  for (int i = 0; i < container_amount; i++)
-  {
-    int high_index = i;
-    for (int j = i; j < container_amount; j++)
-    {
-      if (containers[j]->count > containers[high_index]->count)
-      {
-        high_index = j;
-      }
-    }
-    if (high_index != i) swap(i, high_index);
-  }
+  sort_containers();
 
   if (file != NULL) {
     fclose(file);
