@@ -40,7 +40,6 @@ void sort_containers() {
     }
     if (high_index != i) swap(i, high_index);
   }
-
 }
 
 uint64_t multiply_biggest_three(){
@@ -90,10 +89,10 @@ int main() {
     printf("%d: %d\n", containers[i]->id, containers[i]->count);
   }
   uint64_t big_three = multiply_biggest_three();
-  printf("%llu\n", big_three);
+  printf("Part 1: %llu\n", big_three);
 
   uint64_t small_three = multiply_smallest_three();
-  printf("%llu", small_three);
+  printf("Part 2: %llu\n", small_three);
 
 
   for (int i = 0; i < container_amount; i++) {
